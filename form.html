@@ -7,29 +7,30 @@
 </head>
 <body> 
     <h2>Student Registration Form</h2>
-    <form id="myform" action="">
-       <label for="">UserName</label> <br>
-    <input type="text"  id="Name" placeholder=" Enter Your Name">
+    <form id="myform">
+       <label>UserName</label> <br>
+    <input type="text"  id="name" placeholder=" Enter Your Name">
      <br> <br>
 
-    <label for="">Email</label> <br>
-    <input type="text" id="Email" placeholder=" Enter Your Email">
+    <label>Email</label> <br>
+    <input type="text" id="email" placeholder=" Enter Your email">
      <br> <br>
 
-    <label for="">Phone Number</label> <br>
-    <input type="number" id="Phone" placeholder="Enter your Number"> 
+    <label for="">phone Number</label> <br>
+    <input type="number" id="phone" placeholder="Enter your Number"> 
     <br><br>
 
     <button type="submit" style="background-color: blue; color: white; padding: 10px 10px; border-radius: 15px;">Registor</button>
-    </form>
+    </form> 
+
     <p id="error" style="color: red;"></p>
     <p id="success" style="color: green;"></p>
     <script>
         document.getElementById("myform").addEventListener("submit",function(event){
             event.preventDefault();
-            let Name = document.getElementById("Name").value
-             let Email = document.getElementById("Email").value
-              let Phone= document.getElementById("Phone").value
+            let name = document.getElementById("name").value
+             let email = document.getElementById("email").value
+              let phone= document.getElementById("phone").value
 
               let error = document.getElementById("error")
               let success = document.getElementById("success")
@@ -37,13 +38,13 @@
               error.textContent="";
               success.textContent="";
 
-              if(Name === ""){
+              if(name === ""){
                 error.textContent="Name is not valid"
               }
               else if(!email.includes("@") || !email.includes(".")){
                 error.textContent="Email is not valid"
               }
-              else if(Phone.length != 10){
+              else if(phone.length != 10){
                 error.textContent="Invalid Number"
               }
               else{
